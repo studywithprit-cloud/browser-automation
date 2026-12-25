@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Practice search</title>
+<h1>Search the reading list</h1>
+<form><label>Title <input id="query" type="search"></label><button>Search</button></form>
+<p role="status" id="result">Ready</p>
+<script>
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  const query = document.querySelector('#query').value.trim().toLowerCase();
+  const books = ['The Moonstone','Moonlight','The Odyssey'];
+  document.querySelector('#result').textContent = query
+    ? books.filter(title => title.toLowerCase().includes(query)).join(', ') || 'No matches'
+    : 'Enter a title';
+};
+</script></html>

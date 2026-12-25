@@ -1,26 +1,14 @@
-# Selenium Navigation Exercise
+# Selenium search exercise
 
-Practice waiting for a browser element and following a link in Chrome.
+Search a local sample reading list with Chrome. The browser opens a fresh session, submits a form, waits for the result and exits. No account or third-party website is involved.
 
-**Python · Selenium · Chrome**
+Install Chrome and run these commands with Python 3.11. Selenium Manager may download the matching driver on first use.
 
-## How it works
-
-The script opens the example site, waits for a clickable anchor and follows it. The final prompt keeps the session available for inspection.
-
-## Run locally
-
-Install Chrome and use a Python environment with Selenium. The first run may require a compatible driver download.
-
-```powershell
+~~~sh
 python -m pip install -r requirements.txt
-python main.py
-```
+python main.py moon
+python main.py Odyssey --visible
+python -m unittest -v
+~~~
 
-## What to check
-
-Observe the example page and the destination after the click. Press Enter in the terminal when prompted to close the session.
-
-## Scope and limitations
-
-Changes to the remote page can invalidate the locator. Use the example site or a controlled test page.
+The default run is headless. Searching for moon returns two titles. The test also covers whitespace and absent titles.
