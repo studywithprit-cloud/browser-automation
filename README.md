@@ -12,3 +12,7 @@ python -m unittest -v
 ~~~
 
 The default run is headless. Searching for moon returns two titles. The test also covers whitespace and absent titles.
+
+## Try the new behavior
+
+Run python main.py moon odyssey missing to compare three searches in one browser session. Each query starts from a fresh form.

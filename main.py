@@ -19,19 +19,24 @@ def search(driver, query):
     return WebDriverWait(driver, 8).until(result)
 
 
-def browser_automation(query="moon", visible=False):
+def search_many(queries, visible=False):
     options = webdriver.ChromeOptions()
     if not visible:
         options.add_argument("--headless=new")
     options.add_argument("--window-size=1024,768")
     with webdriver.Chrome(options=options) as driver:
         driver.set_page_load_timeout(15)
-        return search(driver, query)
+        return [search(driver, query) for query in queries]
+
+
+def browser_automation(query="moon", visible=False):
+    return search_many([query], visible)[0]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("query", nargs="?", default="moon")
+    parser.add_argument("queries", nargs="*", default=["moon"])
     parser.add_argument("--visible", action="store_true")
     args = parser.parse_args()
-    print(browser_automation(args.query, args.visible))
+    for query, result in zip(args.queries, search_many(args.queries, args.visible)):
+        print(result if len(args.queries) == 1 else f"{query!r} -> {result}")
